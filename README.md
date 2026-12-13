@@ -64,10 +64,17 @@ abc/
 2. **数字要能对上实物或文件**：引脚号、提交号、日期都可以复查。
 3. **没做完的标"待补"**，不拿模板话凑数。当前待补项：
    - 团队分工（`about.html`、`midterm.html`、`final.html`）
-   - 焊接成品照片（`solder.html`）
+   - 中期装置实物照片 + 演示视频（`midterm.html`）
+   - 焊接**过程**照（成品照已有三张，`solder.html`）
    - PCB 原理图截图与打样（`pcb.html`）
    - 两次打印的切片参数截图（`3d.html`）
-   - 演示视频链接（`midterm.html`、`final.html`）
+   - 期末方向与实物（`final.html`）
+
+## 四之二、中期项目
+
+中期创客项目是 **向日葵追光装置**（ESP32-S2 Mini + SG90 + 5516 光敏），
+工程文件包含 5 个 STL、参数化建模脚本、Arduino 与 PlatformIO 两套固件。
+它的完整记录在 `html/midterm.html`：方案取舍、接线、结构、五状态固件、参数表、排障手册。
 
 ## 五、怎么改
 

@@ -175,11 +175,41 @@ int main()
       </section>
 
       <section class="card">
-        <h2>六、这一步之后能干什么</h2>
+        <h2>六、课外延伸：STM32 温室环境监测（练手项目）</h2>
         <p>
-          会了 CubeMX + 串口烧录，就等于拿到了"改一行、烧一次、看现象"的循环能力。
-          后面所有模块——OLED、DHT11、PWM 调速、蓝牙——都是在这个循环里一点点加上去的，
-          完整结果写在 <a href="midterm.html">中期创客项目</a>里。
+          课上把 CubeMX 和串口烧录打通以后，我用同一块 STM32F103C8T6 做了一个完整的练手项目：
+          DHT11 测温湿度、光敏测光照、PWM 调风扇和补光、OLED 显示、异常声光报警、蓝牙连微信小程序。
+          它不属于中期项目，但把课上学的每一个模块都串了一遍。
+        </p>
+        <figure>
+          <img src="images/greenhouse-wiring.png" alt="STM32温室环境监测项目的接线示意图">
+          <figcaption>接线示意：左边传感器、右边执行器，全部回到同一条 GND</figcaption>
+        </figure>
+        <figure>
+          <img src="images/greenhouse-oled.png" alt="OLED 屏幕显示的温湿度与光照数据界面">
+          <figcaption>OLED 主界面：温度、湿度、光照百分比、风扇与补光当前档位</figcaption>
+        </figure>
+        <p>
+          这个项目上撞到的最值钱的一个坑，也写进了中期项目的排障经验里：
+          <strong>屏幕不亮 + 传感器读不到 + 蜂鸣器乱响同时出现</strong>，三处一起坏的概率极低，
+          所以问题一定在共用层——最后查到是面包板一侧的 GND 没连成一条。
+          一句话判据：<strong>多个外设同时失灵，先查供电和共地，别去外设驱动里找。</strong>
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>七、这一节之后我去了哪</h2>
+        <p>
+          中期项目我换了平台：<strong>ESP32-S2 Mini</strong> 而不是 STM32。
+          原因很实际——那个项目只需要一路 ADC（读光敏）和一路 PWM（驱动舵机），
+          而 ESP32-S2 Mini 自带 USB、体积小、Arduino 生态里 <code>ESP32Servo</code> 库一行就能用，
+          比在 CubeMX 里配定时器快得多。
+        </p>
+        <p>
+          这也让我明白一件事：<strong>选平台看的是"这个项目需要什么"，不是"哪个更高级"。</strong>
+          嵌入式课上学的是方法和习惯（先共地、先供电、状态要可见），
+          这些能力换到任何一块板子上都成立。完整作品见
+          <a href="midterm.html">07 中期创客项目 · 向日葵追光装置</a>。
         </p>
       </section>
 
