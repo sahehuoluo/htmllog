@@ -1,59 +1,250 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>中期创客项目 · 我的学习日志</title>
+  <title>中期创客项目 · 学习日志</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="back" href="index.html">← 返回首页</a>
-      <span class="topbar-title">我的学习日志</span>
+      <span class="topbar-title">板块 07 / 10 · 中期创客项目</span>
     </div>
   </header>
 
   <main class="container">
     <article class="page">
       <p class="eyebrow">板块 07 / 10</p>
-      <h1>中期创客项目</h1>
-      <p class="lead">把中期 Maker 项目当成一次课来记录。</p>
-      <p class="meta">最近更新：2026-12-08</p>
+      <h1>中期创客项目：温室环境监测与调节器</h1>
+      <p class="lead">
+        一个基于 STM32F103C8T6 的小空间气候管家：测温度、湿度和光照，
+        热了自动开风扇、暗了自动补光、异常声光报警，OLED 现场看数据，手机小程序远程看和遥控。
+      </p>
+      <p class="meta">最近更新：2026-12-13</p>
 
-    <section class="card">
-      <h2>团队介绍</h2>
-      <p>团队成员、分工、协作方式。</p>
-    </section>
-    <section class="card">
-      <h2>项目创意</h2>
-      <p>要解决什么问题？为什么做这个？</p>
-    </section>
-    <section class="card">
-      <h2>制作过程</h2>
-      <p>从草图到原型的步骤，遇到的困难和解决办法。</p>
-    </section>
-    <section class="card">
-      <h2>成果演示</h2>
-      <p>放最终效果照片，演示视频建议上传 B 站后在这里放链接。</p>
-    </section>
+      <section class="card">
+        <h2>一、团队介绍</h2>
+        <div class="placeholder">
+          待补：<strong>队友姓名 + 分工 + 协作方式</strong>。
+          如果是个人独立完成，把这一段改成"本项目由我独立完成，全部环节：需求梳理 / 电路接线 /
+          固件编写 / 小程序 / 文档"，然后删掉这个提示框。
+        </div>
+        <p>
+          我在这个项目里负责的部分和用到的工具：
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>环节</th><th>用到的工具 / 器件</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>需求与场景</td><td>先定"小空间、低要求、人在附近"，再选器件</td></tr>
+              <tr><td>电路与接线</td><td>面包板 + 杜邦线，STM32F103C8T6 最小系统板</td></tr>
+              <tr><td>固件</td><td>Keil + STM32CubeMX，C 语言裸机（非阻塞主循环）</td></tr>
+              <tr><td>手机端</td><td>微信开发者工具，BLE 文本协议</td></tr>
+              <tr><td>文档</td><td>Markdown + 这个 HTML 日志</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      <div class="placeholder">
-        图片位置：把照片放进 html/images/ 文件夹，<br>
-        然后用 &lt;img src="images/你的图片.jpg" alt="说明"&gt; 替换这段提示。
-      </div>
+      <section class="card">
+        <h2>二、项目创意：为什么做这个</h2>
+        <p>
+          起因很朴素：阳台上养的东西，<strong>热了没人管、干湿全靠猜、光照全看运气</strong>。
+          我想做一个"不用人盯着"的小盒子。
+        </p>
+        <p>
+          但我没有一上来就说"我要做个物联网恒温恒湿箱"。我先写清了三条边界：
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>边界</th><th>为什么这么定</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>小空间</td><td>阳台花箱、菌菇袋、爬宠箱——空间小，一个风扇就能明显改变温度</td></tr>
+              <tr><td>低要求</td><td>DHT11 精度 ±2 ℃，够用但不高；要更高精度就换 SHT30，成本翻几倍</td></tr>
+              <tr><td>人在附近</td><td>蓝牙约 10 m，不做联网、不做云端——省掉路由器配置和账号体系</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <strong>这三条边界是项目里最重要的设计决定。</strong>
+          它把"什么都要能做"砍成了"一件事做扎实"，
+          也解释了后面为什么用蓝牙而不是 Wi-Fi（见 <a href="design.html">板块 09 设计思维</a>）。
+        </div>
+      </section>
 
-      <div class="note">
-        <strong>写作提示：</strong>每个板块至少写清楚“做了什么、怎么做、遇到什么问题、怎么解决”。
-        内容可以是文字、图片、视频链接、图纸或代码。
-      </div>
+      <section class="card">
+        <h2>三、做到了什么</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>模块</th><th>功能</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>感知</td><td>DHT11 每 2 秒测温湿度；光敏 AO 经 ADC 换算成 0~100 % 连续光照</td></tr>
+              <tr><td>显示</td><td>0.96″ OLED 两个界面：主界面（实时数据）/ 温度曲线（最近 128 秒，纵轴自动缩放）</td></tr>
+              <tr><td>控制</td><td>风扇 PWM 0~100 %（30→35 ℃ 线性调速）；补光灯 PWM 0~100 %</td></tr>
+              <tr><td>告警</td><td>≥35 ℃、≤5 ℃ 或湿度 ≥80 % → 蜂鸣器间歇响 + 屏闪 <code>!! ALARM !!</code> + 板载 LED 快闪</td></tr>
+              <tr><td>按键</td><td>K1 短按切自动/手动，K1 长按 1 秒切界面，K2/K3 手动调风扇/补光</td></tr>
+              <tr><td>蓝牙</td><td>HC-08(BLE)，每 500 ms 推送两行数据，同时接收文本命令</td></tr>
+              <tr><td>小程序</td><td>实时数据、风扇/补光各 4 档、蜂鸣器 自动/手动/响/静音、断线自动重连</td></tr>
+              <tr><td>自检</td><td>上电依次点亮 LED → 屏显 → 蜂鸣器 → 风扇 → 补光，哪一步没反应就是那一路的问题</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>四、电路与接线</h2>
+        <figure>
+          <img src="images/midterm-wiring.png" alt="温室环境监测项目的完整接线图">
+          <figcaption>整机接线图：核心板居中，左侧传感器，右侧执行器，全部回到同一条 GND</figcaption>
+        </figure>
+
+        <h3>引脚分配（V1.2 接法）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>功能</th><th>引脚</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>光敏 AO</td><td><code>PA0</code></td><td>ADC1_IN0，读 0~4095</td></tr>
+              <tr><td>按键 K1</td><td><code>PA1</code></td><td>短按切模式，长按切界面</td></tr>
+              <tr><td>按键 K2 / K3</td><td><code>PA2</code> / <code>PA3</code></td><td>手动调风扇 / 补光</td></tr>
+              <tr><td>蜂鸣器</td><td><code>PA6</code></td><td>有源，高电平响</td></tr>
+              <tr><td>DHT11 DATA</td><td><code>PA8</code></td><td>单总线，需 4.7 k 上拉</td></tr>
+              <tr><td>调试串口</td><td><code>PA9</code> / <code>PA10</code></td><td>USART1，115200</td></tr>
+              <tr><td>风扇 PWM</td><td><code>PB0</code></td><td>TIM3_CH3 → L298N IN1，1 kHz</td></tr>
+              <tr><td>补光 PWM</td><td><code>PB1</code></td><td>TIM3_CH4 → 1 k 电阻 → LED</td></tr>
+              <tr><td>OLED SCL/SDA</td><td><code>PB8</code> / <code>PB9</code></td><td>软件 I2C，地址 0x78</td></tr>
+              <tr><td>蓝牙</td><td><code>PB10</code> / <code>PB11</code></td><td>USART3，9600，模块 TXD→PB11</td></tr>
+              <tr><td>板载 LED</td><td><code>PC13</code></td><td>心跳 / 报警</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>L298N</strong>：IN2 接地，ENA 跳线帽短接，+12V 接 5 V，OUT1/OUT2 接风扇。</li>
+          <li><strong>HC-08</strong>：VCC 必须接 <strong>3.3 V</strong>。它是 BLE 器件，按 HC-05 那样接 5 V 会烧。</li>
+        </ul>
+        <figure>
+          <img src="images/midterm-breadboard.png" alt="面包板实物接线示意">
+          <figcaption>面包板实际布局：电源轨上下各一条，所有模块的 GND 都回到同一条轨上</figcaption>
+        </figure>
+      </section>
+
+      <section class="card">
+        <h2>五、制作过程与最大的那个坑</h2>
+        <ul class="timeline">
+          <li>
+            <div class="t-date">第 1 步</div>
+            <strong>先让屏亮。</strong>只接 OLED，写死一行字显示出来。屏不亮说明 I2C 地址或接线有问题，与其它模块无关。
+          </li>
+          <li>
+            <div class="t-date">第 2 步</div>
+            <strong>再把 DHT11 接上。</strong>读不到数据时先用串口打印原始时序，确认上拉电阻接了没有。
+          </li>
+          <li>
+            <div class="t-date">第 3 步</div>
+            <strong>再加执行器。</strong>风扇走 L298N，单独供电，PWM 从 0 慢慢加到 100，看转速是否连续变化。
+          </li>
+          <li>
+            <div class="t-date">第 4 步</div>
+            <strong>最后加蓝牙和小程序。</strong>先在串口助手里把协议调通，再动小程序代码。
+          </li>
+        </ul>
+
+        <h3>踩的坑：三个外设同时失灵</h3>
+        <p>
+          某天开机后：<strong>屏幕不亮、温湿度读不到、蜂鸣器一直乱响</strong>。
+          三个模块同时坏的概率极低，所以问题一定出在它们共用的一层。
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>怀疑顺序</th><th>怎么验证</th><th>结果</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>供电</td><td>量 3.3 V / 5 V 对地电压</td><td>正常，排除</td></tr>
+              <tr><td>共地</td><td>万用表通断档量各模块 GND 与主 GND</td><td><strong>不通</strong>——面包板一侧的 GND 没连成一条</td></tr>
+              <tr><td>代码</td><td>—</td><td>不用查了，先修地线</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>结论：</strong>所有模块的 GND 必须回到同一条轨上。
+          地线不通的时候，信号没有参考电平，表现就是"每个模块都像坏了"。
+          这条经验后来成了我排障的第一条规则。
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>六、成果演示</h2>
+        <div class="fig-row">
+          <figure>
+            <img src="images/midterm-oled.png" alt="OLED 屏幕显示的实时数据界面">
+            <figcaption>OLED 主界面：温度、湿度、光照百分比、风扇与补光当前档位</figcaption>
+          </figure>
+          <figure>
+            <img src="images/midterm-app.png" alt="微信小程序控制界面">
+            <figcaption>手机端小程序：实时数据 + 风扇/补光四档 + 蜂鸣器控制</figcaption>
+          </figure>
+        </div>
+        <div class="fig-row">
+          <figure>
+            <img src="images/midterm-button.png" alt="按键操作说明图">
+            <figcaption>K1 短按切自动/手动，长按 1 秒切界面；K2/K3 手动调节</figcaption>
+          </figure>
+          <figure>
+            <img src="images/midterm-gates.png" alt="功能实现情况对照图">
+            <figcaption>功能实现情况对照：哪些做完了、哪些是明确不做的</figcaption>
+          </figure>
+        </div>
+        <div class="placeholder">
+          待补：<strong>演示视频</strong>。按老师建议放到 B 站，然后在这里放一个链接
+          （B 站视频的 "嵌入代码" 里有一串 <code>&lt;iframe&gt;</code>，直接粘过来就行）。
+          录制要点：上电自检 → 手捂热传感器看风扇转速上升 → 遮住光敏看补光变亮 →
+          手机小程序连上并遥控一次。
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>七、能力边界（答辩要主动说）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>做不到</th><th>原因</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>湿度只能报警、不能调节</td><td>只有风扇能降湿，没有加湿器</td></tr>
+              <tr><td>高精度测量</td><td>DHT11 是 ±2 ℃ / ±5 %RH，玩具级</td></tr>
+              <tr><td>断电保存设置</td><td>阈值和曲线都在 RAM 里</td></tr>
+              <tr><td>远程（人不在家）</td><td>BLE 只有约 10 m</td></tr>
+              <tr><td>真正的闭环控制</td><td>没有水泵、加湿、加热执行器</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <strong>为什么要把"做不到"写在同一页：</strong>
+          主动说清楚边界，比被问到再解释要强得多。
+          它同时也说明我知道下一步该加什么。
+        </div>
+      </section>
 
       <nav class="pager">
-        <a href="index.html">← 返回首页</a>
+        <a href="embedded.html"><span class="dir">← 上一页</span><span class="name">06 嵌入式计算</span></a>
+        <a class="next" href="pcb.html"><span class="dir">下一页 →</span><span class="name">08 PCB 设计</span></a>
       </nav>
     </article>
   </main>
 
-  <footer class="site-footer">创客课程学习日志 · 用 Git 持续更新</footer>
+  <footer class="site-footer">
+    创客课程学习日志 · 张兆卿 · 2026 秋<br>
+    源码托管：<a href="https://gitee.com/zhang-zhaoqing1/abc">gitee.com/zhang-zhaoqing1/abc</a>
+  </footer>
 </body>
 </html>

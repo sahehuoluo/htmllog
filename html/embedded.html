@@ -1,55 +1,198 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>嵌入式计算 · 我的学习日志</title>
+  <title>嵌入式计算 · 学习日志</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="back" href="index.html">← 返回首页</a>
-      <span class="topbar-title">我的学习日志</span>
+      <span class="topbar-title">板块 06 / 10 · 嵌入式计算</span>
     </div>
   </header>
 
   <main class="container">
     <article class="page">
       <p class="eyebrow">板块 06 / 10</p>
-      <h1>嵌入式计算</h1>
-      <p class="lead">记录开发板、编程环境和程序运行效果。</p>
-      <p class="meta">最近更新：2026-12-08</p>
+      <h1>嵌入式计算：让板子上的灯由我的代码决定</h1>
+      <p class="lead">STM32F103C8T6 最小系统板、CubeMX 建工程、CH340 串口烧录、第一段自己写的 C。</p>
+      <p class="meta">最近更新：2026-12-13</p>
 
-    <section class="card">
-      <h2>开发板与工具</h2>
-      <p>开发板型号、烧录方式、使用的编程环境。</p>
-    </section>
-    <section class="card">
-      <h2>我的程序</h2>
-      <p>贴一段核心代码，或者放程序截图。</p>
-    </section>
-    <section class="card">
-      <h2>运行效果</h2>
-      <p>用文字、照片或视频记录现象，例如灯亮、传感器读数。</p>
-    </section>
+      <section class="card">
+        <h2>一、硬件清单</h2>
+        <figure>
+          <img src="images/kit-sensor.jpg" alt="桌面上的 STM32 核心板、USB转TTL、DHT11、光敏模块、按键、舵机、摇杆等模块">
+          <figcaption>
+            这一节课发的模块：STM32 核心板 + USB 转 TTL、DHT11 温湿度、光敏模块、倾角/震动模块、
+            按键、摇杆、9 g 舵机、电机驱动
+          </figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>器件</th><th>型号 / 参数</th><th>作用</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>主控</td><td>STM32F103C8T6（最小系统板，8 MHz 晶振）</td><td>跑程序</td></tr>
+              <tr><td>下载器</td><td>CH340 USB 转 TTL</td><td>串口 ISP 烧录 + 打印调试信息</td></tr>
+              <tr><td>环境传感器</td><td>DHT11</td><td>温度、湿度（±2 ℃ / ±5 %RH）</td></tr>
+              <tr><td>光敏</td><td>光敏电阻模块（带 AO / DO）</td><td>测亮度</td></tr>
+              <tr><td>执行器</td><td>9 g 舵机、直流电机 + 桨</td><td>运动 / 转动</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure>
+          <img src="images/stm32-ch340.jpg" alt="STM32F103C8T6核心板与CH340 USB转TTL模块接线特写">
+          <figcaption>
+            核心板（左边，可看到 8.000 MHz 晶振和 BOOT 跳线帽）与 CH340 下载器（右边）。
+            烧录时要接 <strong>3V3、GND、PA9(TX)、PA10(RX)</strong> 四根线
+          </figcaption>
+        </figure>
+      </section>
 
-      <div class="placeholder">
-        图片位置：把照片放进 html/images/ 文件夹，<br>
-        然后用 &lt;img src="images/你的图片.jpg" alt="说明"&gt; 替换这段提示。
-      </div>
+      <section class="card">
+        <h2>二、第一个工程是怎么来的</h2>
+        <p>流程一共四步，我把它固定下来，后面所有工程都照这个走：</p>
+        <ol>
+          <li><strong>STM32CubeMX 里选芯片</strong>：STM32F103C8Tx，配置时钟源和要用的引脚。</li>
+          <li><strong>生成 Keil 工程</strong>：选择 MDK-ARM，生成后用 Keil 打开。</li>
+          <li><strong>在 Keil 里编译</strong>：输出 <code>.hex</code> 文件（我的第一个工程叫 <code>word.ioc</code>，产物是 <code>meiyouxiang.hex</code>——名字起得随意，但能烧）。</li>
+          <li><strong>烧进板子</strong>：CH340 接 PA9/PA10，BOOT0 拉高进下载模式，用 FlyMcu 下载，再拉低 BOOT0 复位运行。</li>
+        </ol>
+        <div class="note">
+          <strong>这一步最容易自我欺骗：</strong>CubeMX 生成的 <code>main.c</code> 主循环里本来是空的，
+          编译通过、烧录成功、板子上什么也不会发生。所以"编译成功"只说明工具链通了，
+          <strong>不说明我的代码有作用</strong>。第一次必须让它做一件看得见的事——
+          比如闪一下 PC13 上的板载 LED。
+        </div>
+      </section>
 
-      <div class="note">
-        <strong>写作提示：</strong>每个板块至少写清楚“做了什么、怎么做、遇到什么问题、怎么解决”。
-        内容可以是文字、图片、视频链接、图纸或代码。
-      </div>
+      <section class="card">
+        <h2>三、烧录：BOOT0 + 四根线</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>CH340</th><th>接到</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>3V3</td><td>核心板 3.3V</td><td>只烧录时可以只接这一路供电</td></tr>
+              <tr><td>GND</td><td>核心板 GND</td><td><strong>必须共地</strong>，不共地一定通信失败</td></tr>
+              <tr><td>TXD</td><td>PA10（RX）</td><td>收发是交叉的：我发你收</td></tr>
+              <tr><td>RXD</td><td>PA9（TX）</td><td>同上，别直连成 TX→TX</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>下载模式</strong>：BOOT0 = 1、BOOT1 = 0，按复位，芯片等串口来写。板上跳线帽拨一下就行。</li>
+          <li><strong>运行模式</strong>：BOOT0 = 0，按复位，运行刚烧进去的程序。</li>
+          <li>忘了拨回来，表现就是"程序烧进去了但不执行"——这个坑我踩过一次。</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>四、C 语言练习：递归和指针</h2>
+        <p>
+          玩硬件之前先拿纯 C 练手。这段小程序的目的是搞清楚两件事：
+          <strong>递归是怎么一层层返回的</strong>、<strong>指针改的是不是原来那个变量</strong>。
+        </p>
+        <pre><code>#include &lt;stdio.h&gt;
+
+int add(int num)
+{
+    if (num == 1) {
+        return 1;                 /* 递归的出口：到 1 就往上返 */
+    }
+    int sum = num + add(num - 1); /* 自己调自己，每次少 1 */
+    return sum;
+}
+
+int main()
+{
+    int sum = add(100);   /* 1+2+...+100 = 5050 */
+    int a = 50;
+    int *p = &amp;a;          /* p 存的是 a 的地址 */
+    *p = 300;             /* 通过地址改值，改的就是 a 本身 */
+
+    printf("%d,%d", sum, a);
+    return 0;
+}</code></pre>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>输出</th><th>含义</th><th>为什么</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>5050</code></td><td>1 加到 100</td><td>递归把 1..100 累加起来了</td></tr>
+              <tr><td><code>300</code></td><td>a 变成了 300</td><td><code>*p = 300</code> 改的是内存里那个格子，不是副本</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>这两件事在单片机里到处都是：</strong>
+          写寄存器其实就是"往某个固定地址写值"——<code>*(volatile uint32_t *)0x40021018</code> 这种写法，
+          本质就是上面那句 <code>*p = 300</code>。搞懂指针，后面的库函数才看得懂。
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>五、我遇到的问题</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>现象</th><th>原因</th><th>解决</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>FlyMcu 一直显示"连接失败 / 读芯片信息失败"</td>
+                <td>BOOT0 没拉高，芯片还在跑用户程序，不响应串口 bootloader</td>
+                <td>BOOT0 拨到 1，按一下复位再点下载</td>
+              </tr>
+              <tr>
+                <td>换了台电脑就找不到串口</td>
+                <td>CH340 驱动没装</td>
+                <td>装 CH340 驱动，设备管理器里能看到 COMx 才行</td>
+              </tr>
+              <tr>
+                <td>烧录成功但板子上没反应</td>
+                <td>BOOT0 忘了拨回 0；或者主循环本来就是空的</td>
+                <td>先确认 BOOT0=0 复位，再确认代码里真的操作了某个引脚</td>
+              </tr>
+              <tr>
+                <td>串口助手全是乱码</td>
+                <td>波特率不一致（程序 115200，助手 9600）</td>
+                <td>两边波特率对齐；CubeMX 里也要确认 USART 配置</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <strong>排错顺序：</strong>先确认供电（板子上电源灯亮不亮）→ 再确认共地 →
+          再确认 TX/RX 有没有接反 → 最后才怀疑代码。前三条占了我遇到的绝大多数问题。
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>六、这一步之后能干什么</h2>
+        <p>
+          会了 CubeMX + 串口烧录，就等于拿到了"改一行、烧一次、看现象"的循环能力。
+          后面所有模块——OLED、DHT11、PWM 调速、蓝牙——都是在这个循环里一点点加上去的，
+          完整结果写在 <a href="midterm.html">中期创客项目</a>里。
+        </p>
+      </section>
 
       <nav class="pager">
-        <a href="index.html">← 返回首页</a>
+        <a href="solder.html"><span class="dir">← 上一页</span><span class="name">05 电子焊接</span></a>
+        <a class="next" href="midterm.html"><span class="dir">下一页 →</span><span class="name">07 中期创客项目</span></a>
       </nav>
     </article>
   </main>
 
-  <footer class="site-footer">创客课程学习日志 · 用 Git 持续更新</footer>
+  <footer class="site-footer">
+    创客课程学习日志 · 张兆卿 · 2026 秋<br>
+    源码托管：<a href="https://gitee.com/zhang-zhaoqing1/abc">gitee.com/zhang-zhaoqing1/abc</a>
+  </footer>
 </body>
 </html>

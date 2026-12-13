@@ -1,16 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>期末创新项目 · 我的学习日志</title>
+  <title>期末创新项目 · 学习日志</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="back" href="index.html">← 返回首页</a>
-      <span class="topbar-title">我的学习日志</span>
+      <span class="topbar-title">板块 10 / 10 · 期末创新项目</span>
     </div>
   </header>
 
@@ -18,47 +18,124 @@
     <article class="page">
       <p class="eyebrow">板块 10 / 10</p>
       <h1>期末创新项目</h1>
-      <p class="lead">完整记录期末项目：创意、过程、成果。</p>
-      <p class="meta">最近更新：2026-12-08</p>
-
-    <section class="card">
-      <h2>团队介绍</h2>
-      <p>团队成员、分工、时间安排。</p>
-    </section>
-    <section class="card">
-      <h2>项目创意</h2>
-      <p>创意来源、目标用户、要解决的问题。</p>
-    </section>
-    <section class="card">
-      <h2>制作过程</h2>
-      <p>关键技术、结构、电路、代码，配图和照片。</p>
-    </section>
-    <section class="card">
-      <h2>最终效果</h2>
-      <p>成品照片、测试数据、用户反馈。</p>
-    </section>
-    <section class="card">
-      <h2>演示视频</h2>
-      <p>视频建议上传 B 站，在这里放链接。</p>
-      <p><a href="https://www.bilibili.com/video/BVxxxxxxxxx">点击观看演示视频（把链接换成你自己的）</a></p>
-    </section>
-
-      <div class="placeholder">
-        图片位置：把照片放进 html/images/ 文件夹，<br>
-        然后用 &lt;img src="images/你的图片.jpg" alt="说明"&gt; 替换这段提示。
-      </div>
+      <p class="lead">在中期项目上往前走一步：从"面包板能跑"到"装进壳里、插电就能用"。</p>
+      <p class="meta">最近更新：2026-12-13</p>
 
       <div class="note">
-        <strong>写作提示：</strong>每个板块至少写清楚“做了什么、怎么做、遇到什么问题、怎么解决”。
-        内容可以是文字、图片、视频链接、图纸或代码。
+        <strong>状态：进行中。</strong>
+        这一页先写清创意、方案和计划；实物照片、演示视频在完成后补进来。
+        已经完成的每一步都会写"看到什么算成功"。
       </div>
 
+      <section class="card">
+        <h2>一、团队</h2>
+        <div class="placeholder">
+          待补：<strong>队友姓名与分工</strong>。如果是个人独立完成，改成"本项目由我独立完成"并删掉本框。
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>二、创意：从"能跑"到"能放"</h2>
+        <p>
+          中期项目已经能测、能控、能报警了，但它长这样：<strong>一块面包板、一把杜邦线、
+          一堆模块堆在桌上</strong>。它能演示，但不能用——碰一下就掉线，也没法放在阳台上风吹。
+        </p>
+        <p>
+          所以期末不做"再加十个功能"，只做三件事，每件都是把中期项目往前推一步：
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>目标</th><th>做什么</th><th>看到什么算成功</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 稳定</strong></td>
+                <td>杜邦线全部换掉：传感器用 XH2.54 插座，走线固定</td>
+                <td>连续通电 24 小时不掉线、不重启</td>
+              </tr>
+              <tr>
+                <td><strong>2. 成型</strong></td>
+                <td>画一块自己的 PCB（见 <a href="pcb.html">板块 08</a>），做一个 3D 打印外壳</td>
+                <td>板子和外壳装得上，接口位置对得上，能盖起来</td>
+              </tr>
+              <tr>
+                <td><strong>3. 好用</strong></td>
+                <td>开机自检 + 故障提示上屏（哪一路坏了直接显示名字）</td>
+                <td>拔掉 DHT11，屏幕上出现 <code>SENSOR</code> 而不是死机</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <strong>为什么不再加功能：</strong>上一版的经验是功能越多、演示越难讲。
+          期末我想交一个"插上电就能给别人用"的东西，而不是一个需要我解释五分钟的样品。
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>三、方案（沿用中期已验证的部分）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>部分</th><th>做法</th><th>风险</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>主控</td><td>STM32F103C8T6（已跑通）</td><td>低</td></tr>
+              <tr><td>感知</td><td>DHT11 + 光敏（已跑通）</td><td>低；精度不够就换 SHT30</td></tr>
+              <tr><td>执行</td><td>风扇 PWM + 补光灯 PWM（已跑通）</td><td>风扇和舵机类大电流器件要<strong>分开供电、共地</strong></td></tr>
+              <tr><td>人机</td><td>OLED + 3 个按键（已跑通）</td><td>低</td></tr>
+              <tr><td>远程</td><td>HC-08 蓝牙 + 微信小程序（已跑通）</td><td>BLE 只能约 10 m，场景要讲清楚</td></tr>
+              <tr><td>结构</td><td>3D 打印外壳（建模能力来自板块 04）</td><td>中：开孔尺寸容易差 1~2 mm，先打一个试装件</td></tr>
+              <tr><td>电路</td><td>自己画的 PCB（板块 08）</td><td>高：第一次打板，可能一次不成功</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>降风险的办法：</strong>PCB 回来之前，外壳和固件先做好；
+          万一板子出问题，还能退回面包板版本演示——<strong>永远留一个能跑的备份</strong>。
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>四、进度（打勾的是真的做完了）</h2>
+        <ul class="checklist">
+          <li class="done">固件主体功能（测温湿度、光照、PWM 控制、告警、按键、蓝牙）</li>
+          <li class="done">微信小程序端（实时数据 + 四档遥控 + 自动重连）</li>
+          <li class="done">上电分步自检</li>
+          <li>PCB 原理图定稿</li>
+          <li>PCB 打样回板 + 焊接 + 通电验证</li>
+          <li>3D 打印外壳（先出试装件）</li>
+          <li>连续通电 24 小时稳定性测试</li>
+          <li>演示视频（放 B 站，本页留链接）</li>
+        </ul>
+        <div class="placeholder">
+          待补：<strong>实物照片（正面 / 背面 / 装壳后）、演示视频链接、24 小时测试记录</strong>。
+          测试记录最简单的做法：每 2 小时拍一张屏幕照片，最后按时间排成一行。
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>五、这次想交出去的是什么</h2>
+        <p>
+          一句话：<strong>一个插上电就能用、坏了能看出坏在哪、我看得懂每一行代码的小盒子。</strong>
+        </p>
+        <p>
+          加分项不是功能数量，而是这三件事——<strong>稳定性、可维护性、讲得清楚</strong>。
+          这也是我这学期最大的变化：从"能跑就行"，变成"能交代清楚才算完成"。
+        </p>
+      </section>
+
       <nav class="pager">
-        <a href="index.html">← 返回首页</a>
+        <a href="design.html"><span class="dir">← 上一页</span><span class="name">09 设计思维</span></a>
+        <a class="home" href="index.html"><span class="dir">回到</span><span class="name">首页 · 全部十个板块</span></a>
       </nav>
     </article>
   </main>
 
-  <footer class="site-footer">创客课程学习日志 · 用 Git 持续更新</footer>
+  <footer class="site-footer">
+    创客课程学习日志 · 张兆卿 · 2026 秋<br>
+    源码托管：<a href="https://gitee.com/zhang-zhaoqing1/abc">gitee.com/zhang-zhaoqing1/abc</a>
+  </footer>
 </body>
 </html>

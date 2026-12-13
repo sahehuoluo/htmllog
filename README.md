@@ -1,0 +1,111 @@
+# 创客课程学习日志 · 2026 秋
+
+《从代码到实物》课程的过程记录网站。纯静态 HTML + CSS，无任何外部依赖，
+不引 CDN、不引字体、不引 JS，断网也能完整打开。
+
+- **入口文件**：`html/index.html`
+- **作者**：张兆卿（2026112804）
+- **仓库**：https://gitee.com/zhang-zhaoqing1/abc
+- **最近更新**：2026-12-13
+
+---
+
+## 一、怎么看
+
+**本地**：双击 `html/index.html`，或直接把 `html` 文件夹拖进浏览器。
+
+**在线**（如果开了 Gitee Pages）：
+`https://zhang-zhaoqing1.gitee.io/abc/html/index.html`
+
+## 二、目录结构
+
+```text
+abc/
+├── README.md              本文件
+├── readme.txt              最初初始化时留的占位文件
+└── html/
+    ├── index.html          首页 · 十个板块入口
+    ├── style.css           全站样式（唯一的外部文件）
+    ├── about.html          01 关于我
+    ├── maker.html          02 什么是创客
+    ├── git.html            03 Git
+    ├── 3d.html             04 3D 设计与 3D 打印
+    ├── solder.html         05 电子焊接
+    ├── embedded.html       06 嵌入式计算
+    ├── midterm.html        07 中期创客项目
+    ├── pcb.html            08 PCB 设计
+    ├── design.html         09 设计思维
+    ├── final.html          10 期末创新项目
+    └── images/             所有配图（ASCII 命名，避免中文路径问题）
+```
+
+## 三、任务要求对照
+
+| 老师要求 | 本仓库 | 位置 |
+| --- | --- | --- |
+| 必须包含入口文件 `/html/index.html` | 有 | `html/index.html` |
+| Gitee 托管并提交仓库链接 | 有 | https://gitee.com/zhang-zhaoqing1/abc |
+| 个人简介 | 有 | `about.html` |
+| 什么是创客 | 有 | `maker.html` |
+| Git | 有 | `git.html` |
+| 3D 设计、3D 打印 | 有 | `3d.html` |
+| 电子焊接 | 有 | `solder.html` |
+| 嵌入式计算 | 有 | `embedded.html` |
+| 中期创客项目（团队、制作过程、成果演示） | 有 | `midterm.html` |
+| PCB 设计 | 有（进度记录） | `pcb.html` |
+| 设计思维 | 有 | `design.html` |
+| 期末创新项目（团队、制作过程、成果演示） | 有（进行中） | `final.html` |
+| 每次课一个页面 / 一次课一个链接 | 有 | 首页十张卡片 + 每页上下页导航 |
+| 内容含图片、文本、视频、图纸、代码 | 图片 / 文本 / 图纸 / 代码已含；视频位已留 | 见各页 |
+
+## 四、写作原则
+
+1. **每页都写"做了什么 / 怎么做 / 卡在哪 / 怎么解决"**，不写空话。
+2. **数字要能对上实物或文件**：引脚号、提交号、日期都可以复查。
+3. **没做完的标"待补"**，不拿模板话凑数。当前待补项：
+   - 团队分工（`about.html`、`midterm.html`、`final.html`）
+   - 焊接成品照片（`solder.html`）
+   - PCB 原理图截图与打样（`pcb.html`）
+   - 两次打印的切片参数截图（`3d.html`）
+   - 演示视频链接（`midterm.html`、`final.html`）
+
+## 五、怎么改
+
+1. **改文字**：直接用编辑器打开对应的 `.html`，改 `<p>` 里的内容。
+2. **加图片**：把图片放进 `html/images/`，用**英文小写 + 连字符**命名（如 `solder-result.jpg`），
+   然后插入：
+
+   ```html
+   <figure>
+     <img src="images/solder-result.jpg" alt="这里写图片内容，给盲人和搜索用">
+     <figcaption>图注：这张图在说明什么</figcaption>
+   </figure>
+   ```
+
+3. **嵌入 B 站视频**：在视频页点"分享 → 嵌入代码"，把 `<iframe>` 整段粘到页面里。
+4. **保存编码**：一律 UTF-8，否则中文乱码。
+
+## 六、提交
+
+```bash
+git add .
+git commit -m "补充 XX 板块内容"
+git push
+```
+
+推之前先跑一次 `git status`，确认新加的图片和 css 没有漏掉——
+这个仓库曾经因为 `style.css` 忘了提交，导致所有页面都是"裸"的。
+
+## 七、已知注意事项
+
+| 事项 | 说明 |
+| --- | --- |
+| 远端有 `main` 和 `master` 两个分支 | 网页端"默认分支"要设成 `main`，否则老师点进来看到旧内容 |
+| 首次推送要令牌 | Gitee 密码栏填私人令牌，不是登录密码 |
+| 图片别用中文名 | Windows 下没问题，但部分服务器 URL 编码会出错 |
+| 表格窄屏会横向滚动 | 已用 `overflow-x: auto` 包住，不会撑破页面 |
+
+---
+
+配色与排版说明：正文 880px 宽、16px 字号、1.75 行高；强调色陶土红 `#b4472b`；
+支持手机端自适应和深色模式（跟随系统）。

@@ -1,59 +1,147 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PCB 设计 · 我的学习日志</title>
+  <title>PCB 设计 · 学习日志</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="back" href="index.html">← 返回首页</a>
-      <span class="topbar-title">我的学习日志</span>
+      <span class="topbar-title">板块 08 / 10 · PCB 设计</span>
     </div>
   </header>
 
   <main class="container">
     <article class="page">
       <p class="eyebrow">板块 08 / 10</p>
-      <h1>PCB 设计</h1>
-      <p class="lead">记录 PCB 从原理图到成板的流程。</p>
-      <p class="meta">最近更新：2026-12-08</p>
-
-    <section class="card">
-      <h2>设计软件</h2>
-      <p>使用的 EDA 软件，以及工程文件的基本结构。</p>
-    </section>
-    <section class="card">
-      <h2>原理图与布线</h2>
-      <p>关键电路、走线规则、铺铜和丝印。</p>
-    </section>
-    <section class="card">
-      <h2>打样与焊接</h2>
-      <p>打样参数、收到的板子、焊接调试结果。</p>
-    </section>
-    <section class="card">
-      <h2>问题记录</h2>
-      <p>记录设计或打样中出现的错误，以及下一版怎么改。</p>
-    </section>
-
-      <div class="placeholder">
-        图片位置：把照片放进 html/images/ 文件夹，<br>
-        然后用 &lt;img src="images/你的图片.jpg" alt="说明"&gt; 替换这段提示。
-      </div>
+      <h1>PCB 设计：把面包板上的东西变成一块板</h1>
+      <p class="lead">完整流程我理清了，实际只走到一半——这一页如实记录进度和下一块板子的计划。</p>
+      <p class="meta">最近更新：2026-12-13</p>
 
       <div class="note">
-        <strong>写作提示：</strong>每个板块至少写清楚“做了什么、怎么做、遇到什么问题、怎么解决”。
-        内容可以是文字、图片、视频链接、图纸或代码。
+        <strong>先说结论：这一节我目前只完成了原理图阶段，还没有打样。</strong>
+        下面把"课上讲的完整流程 + 我已经做到的 + 还差什么"分开写，
+        避免把计划写成本事。
       </div>
 
+      <section class="card">
+        <h2>一、完整流程（课上讲的六步）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>步骤</th><th>做什么</th><th>做错了会怎样</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. 原理图</td>
+                <td>用符号画连接关系，不关心实物长什么样</td>
+                <td>连错一个网络，后面布线全白做</td>
+              </tr>
+              <tr>
+                <td>2. 封装</td>
+                <td>每个符号绑定一个实际焊接的封装（0603？直插？）</td>
+                <td>封装和实物不符，板子回来元件焊不上，最惨的一种错</td>
+              </tr>
+              <tr>
+                <td>3. 布局</td>
+                <td>先摆接口和连接器（USB、排针），再摆核心器件</td>
+                <td>接口摆反了，外壳装不进去</td>
+              </tr>
+              <tr>
+                <td>4. 布线</td>
+                <td>先电源和地，再关键信号，最后走剩下的</td>
+                <td>地线乱走，干扰大、复位乱跳</td>
+              </tr>
+              <tr>
+                <td>5. DRC 检查</td>
+                <td>让软件检查线宽、间距、未连接的网络</td>
+                <td>工厂做出来是短路或断路的废板</td>
+              </tr>
+              <tr>
+                <td>6. 出 Gerber 打样</td>
+                <td>导出制造文件交给板厂</td>
+                <td>层选错，只做出来一层铜没丝印</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>二、我的实际进度</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>项目</th><th>状态</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>读别人的板子</td><td>能看懂</td><td>对着温室项目的模块板，能认出电源、上拉电阻、去耦电容</td></tr>
+              <tr><td>原理图绘制</td><td>已完成练习</td><td>用 STM32 最小系统和几个外设画通了连接关系</td></tr>
+              <tr><td>封装绑定</td><td><span class="todo">待补</span></td><td>还需要逐个核对器件实物尺寸</td></tr>
+              <tr><td>布局布线</td><td><span class="todo">待补</span></td><td>没开始</td></tr>
+              <tr><td>打样 + 回板焊接</td><td><span class="todo">待补</span></td><td>没开始</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="placeholder">
+          待补：<strong>原理图截图 + EDA 工程文件</strong>（立创 EDA 可以直接导出 PDF 和工程包）。
+          有了截图这一节才算有证据。
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>三、下一块板：把温室项目做成 PCB</h2>
+        <p>
+          面包板的问题很具体：<strong>杜邦线松、占地方、一碰就掉</strong>。
+          所以下一块板的目标不是"更高级"，而是<strong>把这堆线固定下来</strong>。
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>设计决定</th><th>选什么</th><th>理由</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>板子尺寸</td><td>约 10 × 7 cm 以内</td><td>打样便宜档位；能塞进小外壳</td></tr>
+              <tr><td>主控</td><td>直接焊 STM32F103C8T6（LQFP48）还是插最小系统板？</td><td><strong>先选插座/排针</strong>——芯片焊坏了整个板就废了，初学阶段用排母插最小系统板更保险</td></tr>
+              <tr><td>供电</td><td>USB Type-C 进 + AMS1117-3.3</td><td>5 V 给风扇和 L298N，3.3 V 给 MCU 和蓝牙</td></tr>
+              <tr><td>接口</td><td>传感器用 XH2.54 插座，不用杜邦线</td><td>插上不会掉，这是打板的核心收益</td></tr>
+              <tr><td>层数</td><td>双层</td><td>价格最低，够用</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <strong>一块板子的验收判据（打样回来先看这四条）：</strong>
+          <ul style="margin:.5em 0 0;">
+            <li>电源和地之间电阻是否正常（先别通电，量一下有没有短路）</li>
+            <li>3.3 V / 5 V 电压对不对</li>
+            <li>能不能烧进程序</li>
+            <li>每个接口单独测一遍，别一次全插上</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>四、这一节我记住的三句话</h2>
+        <ol>
+          <li><strong>封装错了，全盘皆输。</strong>画原理图的时候就要同步确认封装，不能等布线时再补。</li>
+          <li><strong>先摆接口，再摆器件。</strong>接口决定了板子怎么装进外壳，器件可以绕着接口挪。</li>
+          <li><strong>地要先走、要走粗。</strong>地是所有人的回路，最不该省。</li>
+        </ol>
+      </section>
+
       <nav class="pager">
-        <a href="index.html">← 返回首页</a>
+        <a href="midterm.html"><span class="dir">← 上一页</span><span class="name">07 中期创客项目</span></a>
+        <a class="next" href="design.html"><span class="dir">下一页 →</span><span class="name">09 设计思维</span></a>
       </nav>
     </article>
   </main>
 
-  <footer class="site-footer">创客课程学习日志 · 用 Git 持续更新</footer>
+  <footer class="site-footer">
+    创客课程学习日志 · 张兆卿 · 2026 秋<br>
+    源码托管：<a href="https://gitee.com/zhang-zhaoqing1/abc">gitee.com/zhang-zhaoqing1/abc</a>
+  </footer>
 </body>
 </html>
