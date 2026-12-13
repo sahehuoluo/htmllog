@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -31,67 +31,86 @@
       </figure>
 
       <section class="card">
-        <h2>一、团队：一个人 + 一个 AI</h2>
+        <h2>一、团队：两个人 + 一个 AI</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>团队成员</caption>
+            <thead>
+              <tr><th>成员</th><th>角色</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>张兆卿</strong>（我）</td><td>方案、结构、固件参数、打印与装配、文档</td></tr>
+              <tr><td><strong>张长瑞</strong></td><td>队友，一起定方案、一起调试（分工细节见下表）</td></tr>
+              <tr><td>AI</td><td>参与商量、起草代码与建模脚本，不碰实物</td></tr>
+            </tbody>
+          </table>
+        </div>
         <p>
-          这个项目不是纯手工做出来的，得先说清楚：<strong>方案是我和 AI 一起商量出来的，
-          代码和建模脚本有 AI 起草的部分，但每一行都要在实物上验证过才算成立。</strong>
-          老师第一次课的 PPT 里写的是"<strong>无 AI 使用限制</strong>"，所以我把这件事明写出来，
-          而不是藏起来。
+          得先说清楚：<strong>方案是我和张长瑞一起商量出来的，代码和建模脚本有 AI 起草的部分，
+          但每一行都要在实物上验证过才算成立。</strong>
+          老师第一次课的 PPT 里写的是"<strong>无 AI 使用限制</strong>"，
+          所以我们把真人分工和 AI 分工都写出来，不藏。
         </p>
         <div class="table-wrap">
           <table>
-            <caption>谁做了什么——这是我对"人机协作"的实际做法</caption>
+            <caption>谁做了什么</caption>
             <thead>
-              <tr><th>环节</th><th>我做的</th><th>AI 做的</th></tr>
+              <tr><th>环节</th><th>我（张兆卿）</th><th>张长瑞</th><th>AI</th></tr>
             </thead>
             <tbody>
               <tr>
                 <td>创意与方向</td>
-                <td>决定"做一朵会追光的向日葵"，定死要摆桌上、要能演示</td>
-                <td>帮我把想法写成需求清单，指出"单舵机只能左右"这个限制</td>
+                <td>提"做一朵会追光的向日葵"，定死要摆桌上、要能演示</td>
+                <td>一起商量</td>
+                <td>把想法写成需求清单，指出"单舵机只能左右"这个限制</td>
               </tr>
               <tr>
                 <td>方案取舍</td>
-                <td>拍板用单光敏 + 扫描，不用双光敏差分</td>
+                <td>参与比较，最后拍板用单光敏 + 扫描</td>
+                <td>一起比较双光敏差分与扫描两种做法</td>
                 <td>列出两种做法的成本、响应、能不能测绝对角度</td>
               </tr>
               <tr>
                 <td>结构设计</td>
                 <td>定尺寸（花头多大、杆多粗）、提要求（不能有支撑、线要走内腔）</td>
+                <td>参与确认装配关系</td>
                 <td>写参数化建模脚本 <code>build_models.py</code>，出 STL</td>
               </tr>
               <tr>
                 <td>固件</td>
                 <td>定行为（扫 12°~168°、每 3° 停 260 ms、天黑回正 90°）、实机调参数</td>
+                <td>参与调试</td>
                 <td>起草状态机框架、舵机非阻塞运动、ADC 平滑</td>
               </tr>
               <tr>
                 <td>打印 / 接线 / 装配 / 烧录</td>
-                <td><strong>全部我亲手做</strong>，包括上面两次烧板子的事故</td>
+                <td>打印、装配、走线、烧录、量电压</td>
+                <td>接线与上电测试</td>
                 <td>—（这一段 AI 替不了）</td>
               </tr>
               <tr>
                 <td>排障</td>
-                <td>遇到问题、量电压、拆件、换件、复测</td>
-                <td>根据现象给可能的几个原因，我逐个排除</td>
+                <td>量电压、拆件、换件、复测</td>
+                <td>一起查现象、一起试</td>
+                <td>根据现象给可能的几个原因，我们逐个排除</td>
               </tr>
               <tr>
                 <td>文档与这个网站</td>
                 <td>提供真实数据、照片、事故经过</td>
+                <td>提供事故经过</td>
                 <td>整理成 HTML，但结论必须对得上实物</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="note">
-          <strong>一句话判据：</strong>AI 能给的是"看起来对的方案"，
-          只有把电通上、把件装上，答案才会变成"确实对不对"。
-          <strong>所以真正属于我的部分，是那两次炸掉的电容和被击穿的芯片</strong>——
-          它们不是丢人的事，是这些结论唯一的来源。
-        </div>
-        <div class="placeholder">
-          待补：<strong>队友信息</strong>。如果还有真人队友，把姓名和分工补在这个框里；
-          如果是你一个人 + AI，就把这个框删掉。
+          <strong>两次事故的"锅"分得很清楚，不互相赖：</strong>
+          <ul style="margin:.5em 0 0;">
+            <li>电解电容炸开 —— <strong>张兆卿（我）</strong>弄的</li>
+            <li>ESP32 芯片被击穿 —— <strong>张长瑞</strong>烧穿的</li>
+          </ul>
+          加起来报废了一个升降压模块和一块开发板。这两条不是丢人的事，
+          是这个项目里唯一"AI 绝对替不了"的部分。
         </div>
       </section>
 
@@ -330,15 +349,19 @@
       <section class="card">
         <h2>七、两次把板子烧了的事故</h2>
         <p>
-          这两件事不写进来，这个项目就是"AI 帮我想明白，我照着装好"的故事——不真实。
-          实际上，我是在<strong>烧掉一个升降压模块和一块 ESP32-S2 Mini</strong> 之后，
-          才真正搞懂"供电"这两个字的。
+          这两件事不写进来，这个项目就是"AI 帮我们想明白，我们照着装好"的故事——不真实。
+          实际上，我们是<strong>烧掉一个升降压模块和一块 ESP32-S2 Mini</strong> 之后，
+          才真正搞懂"供电"这两个字的。而且两次是我们两个人各干的一次，都记在下面。
         </p>
 
-        <h3>事故一：升降压模块正负极接反，电解电容炸开</h3>
+        <h3>事故一：升降压模块正负极接反，电解电容炸开（我，张兆卿）</h3>
         <div class="table-wrap">
           <table>
             <tbody>
+              <tr>
+                <th>责任人</th>
+                <td><strong>张兆卿（我）</strong>——电容是我弄炸的</td>
+              </tr>
               <tr>
                 <th>怎么发生的</th>
                 <td>给升降压模块接线时，把电源输入的<strong>正负极接反了</strong>，然后直接上电。</td>
@@ -367,10 +390,14 @@
           </table>
         </div>
 
-        <h3>事故二：ESP32 开发板接到错误的电压，芯片被击穿</h3>
+        <h3>事故二：ESP32 开发板接到错误的电压，芯片被击穿（张长瑞）</h3>
         <div class="table-wrap">
           <table>
             <tbody>
+              <tr>
+                <th>责任人</th>
+                <td><strong>张长瑞</strong>——这块开发板的芯片是他烧穿的</td>
+              </tr>
               <tr>
                 <th>怎么发生的</th>
                 <td>把开发板接到降压模块的输出上，但<strong>接错了电压</strong>——
@@ -403,7 +430,7 @@
         </div>
 
         <h3>把两次事故变成一套固定流程</h3>
-        <p>现在每次上电之前，我都按这四步走一遍，缺一步都不通电：</p>
+        <p>现在每次上电之前，我们都按这四步走一遍，缺一步都不通电：</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -424,12 +451,12 @@
         </div>
         <div class="placeholder">
           待补（可选）：<strong>炸开的电容和击穿的板子照片</strong>。
-          如果还留着，拍一张贴上来，比任何文字都有说服力。
+          如果还留着，各拍一张贴上来（一张我的电容、一张他的芯片），比任何文字都有说服力。
         </div>
       </section>
 
       <section class="card">
-        <h2>八、其它小问题（也都是我真撞过的）</h2>
+        <h2>八、其它小问题（也都是真撞过的）</h2>
         <div class="table-wrap">
           <table>
             <thead>
