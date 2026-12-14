@@ -20,12 +20,13 @@
       <h1>PCB 设计：一块会亮的城市地铁徽章</h1>
       <p class="lead">
         84 × 49.85 mm 的双面装饰板：正面是金色地铁路线图（靠<b>沉金</b>出来的金属色），
-        背面藏了 4 个元件，拨一下开关，花心那颗 LED 会亮。Gerber 和 BOM 已经出好了。
+        背面藏了 4 个元件，拨一下开关，花心那颗 LED 会亮。
+        设计已经走到出 Gerber 和 BOM 这一步，<strong>这次没有下单打样</strong>，成果以设计文件交付。
       </p>
-      <p class="meta">最近更新：2026-12-14 · 平台：嘉立创EDA 标准版 · 工程名 <code>ditie</code></p>
+      <p class="meta">最近更新：2026-12-14 · 平台：嘉立创EDA 标准版 · 工程名 <code>ditie</code> · 个人任务</p>
 
       <section class="card">
-        <h2>一、成品长什么样</h2>
+        <h2>一、设计成果：图纸与 3D 预览</h2>
         <figure>
           <img src="images/pcb-concept.png" alt="城市地铁徽章的概念效果图：黑色板面、金色地铁路线、花心位置有发光点">
           <figcaption>
@@ -36,12 +37,12 @@
           <img src="images/pcb-3d.jpg" alt="嘉立创EDA 3D 预览：黑色板子上的金色地铁路线">
           <figcaption>
             嘉立创EDA 的 3D 预览：<strong>板子颜色黑色、焊盘喷镀金色</strong>，
-            这就是下单时会做出来的样子
+            按这个参数打样出来就是长这样（本次没有下单）
           </figcaption>
         </figure>
         <div class="note">
-          <strong>下载：</strong>
-          打样文件 <a href="files/ditie_gerber.zip">ditie_gerber.zip</a>（可直接上传嘉立创下单）·
+          <strong>设计文件下载：</strong>
+          Gerber 打包 <a href="files/ditie_gerber.zip">ditie_gerber.zip</a>（以后要打样可直接上传嘉立创）·
           元件清单 <a href="files/ditie_bom.csv">ditie_bom.csv</a>（含立创料号）
         </div>
       </section>
@@ -218,18 +219,38 @@
         <div class="note">
           <strong>DRC 那条要记住判据：</strong>设计规则（0.2 mm）是"软件建议值"，
           而板厂的<strong>工艺能力（0.1 mm）</strong>才是"能不能做出来"的底线。
-          只要不越过板厂底线，报错可以带着下单件说明一起交。
+          只要不越过板厂底线，这条报错可以带着说明一起交——真要打样的话。
         </div>
       </section>
 
       <section class="card">
-        <h2>八、还没做的：打样和焊接</h2>
-        <div class="placeholder">
-          待补：<strong>打样板实物照片 + 焊接完成照片</strong>。
-          现在交付的是 Gerber（可以直接下单），板子还没下单/还没焊。
-          拍完丢进 <code>html/images/</code>，命名 <code>pcb-real-1.jpg</code> 这类。
+        <h2>八、做到 Gerber 为止：没有打样</h2>
+        <p>
+          <strong>这次不下单打样</strong>，成果就到设计文件为止：原理图、PCB 布局布线、DRC 检查、
+          Gerber 和 BOM 全部完成并放进仓库。<strong>没有板子实物，也没有焊接照片</strong>——如实记录，不补拍、不假装。
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>阶段</th><th>状态</th><th>证据</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>图案（铜箔 + 阻焊开窗两份重合）</td><td>✅ 完成</td><td>3D 预览里是金色线条</td></tr>
+              <tr><td>原理图（4 个元件）</td><td>✅ 完成</td><td>更新PCB 后带网络和飞线</td></tr>
+              <tr><td>布局与布线</td><td>✅ 完成</td><td>2D 布局图、只布底层、连接 100%</td></tr>
+              <tr><td>DRC</td><td>✅ 有 2 处 0.152 mm 间距</td><td>在板厂 0.1 mm 能力内，不影响生产</td></tr>
+              <tr><td>Gerber / BOM 导出</td><td>✅ 完成</td><td><code>html/files/</code> 里可下载</td></tr>
+              <tr><td>下单打样</td><td><strong>❌ 没做（本次不做）</strong></td><td>个人任务，决定止步于设计交付</td></tr>
+              <tr><td>焊接与实物照片</td><td><strong>❌ 没有</strong></td><td>没有板子，自然没有照片</td></tr>
+            </tbody>
+          </table>
         </div>
-        <h3>下单参数与价格</h3>
+        <div class="note">
+          <strong>为什么不打样：</strong>这是个人任务，我的决定是把设计做到"能直接下单"的程度就收——
+          Gerber 已经是可以交给板厂的完整文件，不需要先花钱验证一次才算完成。
+          <strong>以后想打样时，下面的参数和顺序照抄就行</strong>，不用重新设计。
+        </div>
+        <h3>以后要打样：下单参数与价格</h3>
         <div class="table-wrap">
           <table>
             <thead>
@@ -246,9 +267,9 @@
         </div>
         <p>
           <strong>为什么沉金贵一百块：</strong>它买的是"金色金属质感"。喷锡是银白色，图案会变成一块灰白。
-          交作业要控制成本可以先喷锡，想做出设计图那个效果就得沉金。
+          想做出设计图那个效果就得沉金；只求能做出来，喷锡也能用。
         </p>
-        <h3>焊接顺序（元件在背面，正面朝下放）</h3>
+        <h3>以后要焊接：顺序（元件在背面，正面朝下放）</h3>
         <ol>
           <li><strong>R1</strong>（0603 电阻，最小，先焊省的被挡）</li>
           <li><strong>U1</strong>（SS12D00 拨动开关）</li>
