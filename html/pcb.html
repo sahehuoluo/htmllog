@@ -17,315 +17,302 @@
   <main class="container">
     <article class="page">
       <p class="eyebrow">板块 08 / 10</p>
-      <h1>PCB 设计：一块会亮的城市地铁徽章</h1>
+      <h1>PCB 设计：个人头像电子徽章</h1>
       <p class="lead">
-        84 × 49.85 mm 的双面装饰板：正面是金色地铁路线图（靠<b>沉金</b>出来的金属色），
-        背面藏了 4 个元件，拨一下开关，花心那颗 LED 会亮。
-        设计已经走到出 Gerber 和 BOM 这一步，<strong>这次没有下单打样</strong>，成果以设计文件交付。
+        90 分钟的一节课，用嘉立创EDA 标准版做一块<strong>个人头像电子徽章</strong>：
+        45 × 45 mm 的板框、CR2032 供电池、三脚拨动开关控制、两颗 LED 各串一颗 100Ω 电阻。
+        这一页按老师的上课操作单（2026-11-24 版，12 月 1 日修改）来写。
       </p>
-      <p class="meta">最近更新：2026-12-14 · 平台：嘉立创EDA 标准版 · 工程名 <code>ditie</code> · 个人任务</p>
+      <p class="meta">最近更新：2026-12-14 · 平台：嘉立创EDA 标准版 · 来源：老师《个人头像电子徽章 PCB 课·学生上课操作单》</p>
 
       <section class="card">
-        <h2>一、设计成果：图纸与 3D 预览</h2>
+        <h2>一、两条红线（画错就白做）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>红线</th><th>具体要求</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>尺寸</strong></td>
+                <td>头像轮廓外框 <strong>45 × 45 mm</strong>，导入 DXF 时别缩放错</td>
+              </tr>
+              <tr>
+                <td><strong>电阻</strong></td>
+                <td><strong>每颗 LED 单独串一颗 100Ω</strong>，两颗灯不能共用一个电阻</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <strong>为什么每颗 LED 要单独串一颗电阻：</strong>LED 的电流—电压关系很陡，两颗并联共用一颗电阻时，
+          电流会往压降低的那颗跑——两颗亮度不均，还可能把其中一颗烧掉。
+          各串各的 100Ω，两颗灯各自独立限流，谁都不抢谁的电流。
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>二、下课时要交的三样东西</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>要交什么</th><th>截图里必须能看出</th><th>文件命名</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>原理图截图</strong></td>
+                <td>电池座、开关、<strong>2 颗 LED</strong>、<strong>2 颗 100Ω 电阻</strong>及完整连线；
+                  能看清位号、参数或封装；<strong>开关空闲脚的处理</strong>（放非连接标志）；
+                  建议缩放后截取整张原理图</td>
+                <td><code>姓名_原理图.png</code></td>
+              </tr>
+              <tr>
+                <td><strong>PCB 截图</strong></td>
+                <td>能看清 <strong>45 × 45 mm 头像板框</strong>、元件布局和已布走线；
+                  飞线全部消失；设计管理器中没有未处理的 DRC 红色错误</td>
+                <td><code>姓名_PCB.png</code></td>
+              </tr>
+              <tr>
+                <td><strong>3D 预览截图</strong></td>
+                <td>建议用<strong>斜 45° 视角</strong>：能看出头像外轮廓、两颗 LED、电阻、开关和电池座；
+                  元件不能互相重叠，也不能伸出板框</td>
+                <td><code>姓名_3D.png</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <strong>交到哪：</strong>飞书文档里的「上课交件表」→「PCB电子徽章课堂提交」视图，
+          <strong>一人一行</strong>，把三张图分别传到对应的附件字段，<strong>不要只粘贴本地文件路径</strong>。
+          若表格字段名称不同，以表格当前字段为准。
+        </div>
+
+        <h3>最低合格线（逐条自查）</h3>
+        <ul class="checklist">
+          <li>板框 45 × 45 mm</li>
+          <li>每颗 LED 单独串联一颗 100Ω，不共用电阻</li>
+          <li>飞线全部消失</li>
+          <li>DRC 无红色错误</li>
+          <li>3D 预览中元件不重叠、不伸出板框</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>三、电路和物料</h2>
+        <p>样例电路（可以复刻，也可以改造）：</p>
+        <pre><code>电池正极 (CR2032)
+   → 三脚拨动开关（只用 COM + 一个侧脚，另一脚悬空）
+   → 分两路：
+        LED（0805 红） + 电阻（100Ω） → 回电池负极
+        LED（0805 红） + 电阻（100Ω） → 回电池负极</code></pre>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>元件</th><th>数量</th><th>封装</th><th>备注</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>CR2032 电池座</td><td>1</td><td>—</td><td>注意正负极和 1 脚方向</td></tr>
+              <tr><td>三脚拨动开关</td><td>1</td><td>—</td><td>COM + 一个侧脚；<strong>第三脚放非连接标志</strong></td></tr>
+              <tr><td>LED（红）</td><td>2</td><td>0805 贴片（或直插）</td><td>贴片就统一 0805；直插就全部改直插</td></tr>
+              <tr><td>100Ω 电阻</td><td>2</td><td>0805 贴片（或直插）</td><td><strong>每颗 LED 一颗，不共用</strong></td></tr>
+              <tr><td>板框</td><td>1</td><td>个人头像轮廓 DXF</td><td>45 × 45 mm，导入后切到<strong>边框层</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>四、跟着走：五步</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>步骤</th><th>时间</th><th>做什么</th><th>完成标准</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>第 1 步</strong><br>打开环境</td>
+                <td>5–15 分钟</td>
+                <td>登录嘉立创标准版 <code>lceda.pro</code> → 新建工程 → 进入原理图画布</td>
+                <td>网页打开、工程建好、能编辑原理图</td>
+              </tr>
+              <tr>
+                <td><strong>第 2 步</strong><br>画原理图</td>
+                <td>15–25 分钟</td>
+                <td>放电池座 ×1、三脚开关 ×1、LED ×2、100Ω ×2；按样例电路连线；
+                  开关未使用的第三脚放「非连接标志」；导线接通的 T 接处确认有节点；打开设计管理器（Ctrl+D）核对</td>
+                <td>元件数 5：电池座 1、开关 1、LED 2、电阻 2；网络正确；无悬空引脚、无单引脚网络、无孤立元件；DRC 通过</td>
+              </tr>
+              <tr>
+                <td><strong>第 3 步</strong><br>转 PCB + 布局布线</td>
+                <td>30–50 分钟</td>
+                <td>先 Ctrl+S 保存，确认联网 →「设计 → 原理图转 PCB」→ 弹窗选 <strong>2 层板、45 × 45</strong> → 核对元件数与 BOM →
+                  导入头像 DXF（看清单位、别缩错）→ 移到<strong>边框层</strong> → 布局布线</td>
+                <td>板框 45 × 45；元件离板框 ≥0.5 mm、走线离板框 ≥2 mm；走线一律 45° 折线、线宽 0.5 mm（约 20 mil）、尽量走顶层；
+                  顶/底层丝印不画在走线层；<strong>飞线全部消失</strong>；DRC 通过</td>
+              </tr>
+              <tr>
+                <td><strong>第 4 步</strong><br>首版 3D 预览</td>
+                <td>50–60 分钟</td>
+                <td>现在就生成 3D 预览</td>
+                <td>看 3D 里元件有没有叠在一起、有没有伸出板框——这是最直观的检查</td>
+              </tr>
+              <tr>
+                <td><strong>第 5 步</strong><br>优化 + 提交</td>
+                <td>60–85 分钟</td>
+                <td>互相帮着改头像轮廓、丝印文字；截三张图并按命名保存；上传到课堂提交表</td>
+                <td>三张截图都能对上第二节的检查点</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>卡住了怎么办（按顺序来，别跳步）</h3>
+        <ol>
+          <li><strong>问 AI</strong>——把报错原文复制给它，说清"我做了什么 / 想要什么 / 实际出现什么 / 它给的方案试了之后怎样"；</li>
+          <li><strong>问邻座</strong>；</li>
+          <li>在飞书文档的代码块里写"卡住了，卡在___"——全班都看得到。</li>
+        </ol>
+
+        <h3>常见卡住现象速查</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>现象</th><th>优先排查</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>转 PCB 后缺元件或提示封装问题</td><td>先保存原理图；检查每个元件是否绑定了 PCB 封装；修复后重新执行「原理图转 PCB」</td></tr>
+              <tr><td>飞线一直不消失</td><td>确认导线真的连到引脚或焊盘<strong>端点</strong>（不是只靠近）；检查网络标签拼写；必要时删掉该段导线重连</td></tr>
+              <tr><td>出现绿叉或悬空引脚提示</td><td>确认不用的引脚已放非连接标志；需要使用的引脚删掉绿叉并接通</td></tr>
+              <tr><td>DXF 导入后尺寸不对</td><td>撤销导入，重选正确的单位/比例；导入后用测量工具确认外框是 45 × 45 mm</td></tr>
+              <tr><td>3D 中元件重叠或伸出板框</td><td>回 PCB 重新布局：先固定板框和接插件，再调 LED、电阻和丝印</td></tr>
+              <tr><td>DRC 报间距或未连接错误</td><td>点 DRC 错误定位；优先处理未连接网络、间距不足、走线/元件离板边太近</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>五、课上一起问过的四个问题</h2>
+        <p>老师不发知识、只发自检题——这些问题都是课上问了、大家一起答出来的，我抄在这里：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>问题</th><th>答案</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0805、0603、0201 是什么意思？</td>
+                <td>贴片元件的<strong>封装尺寸代号</strong>，英制命名，前两位是长、后两位是宽，单位 1/100 英寸。
+                  0805 ≈ 2.0 × 1.25 mm，0603 ≈ 1.6 × 0.8 mm，0201 ≈ 0.6 × 0.3 mm</td>
+              </tr>
+              <tr>
+                <td>引脚上的绿色叉叉是什么？</td>
+                <td><strong>非连接标志</strong>（No-ERC）：告诉 EDA "这个引脚是故意悬空的，别报未连接"。
+                  它不是导线、也不是错误。三脚开关只用 COM + 一个侧脚，另一个侧脚放绿叉就是正确做法</td>
+              </tr>
+              <tr>
+                <td>「网络」是什么？</td>
+                <td>不是 Wi‑Fi。是原理图中<strong>电气上应当连通的一组引脚、导线和同名网络标签</strong>。
+                  EDA 靠网络判断谁和谁导通，并在转 PCB 后生成飞线</td>
+              </tr>
+              <tr>
+                <td>DRC 是干什么的？</td>
+                <td>Design Rule Check，<strong>设计规则检查</strong>：自动筛查线宽、间距、孔径、未连接网络、板边距离等违规。
+                  但"DRC 错误 (0)"不等于一定对，还要人工核对两条红线和 3D 预览</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>六、课后：免费打板</h2>
+        <ol>
+          <li><code>文件 → 导出 → Gerber</code>，同时导出钻孔文件，自动打包的 zip <strong>不要拆开</strong>；</li>
+          <li>打开嘉立创下单助手，把 Gerber zip 拖进去；</li>
+          <li>工艺保持默认：<strong>FR-4 / 1oz 铜 / 绿油白字</strong>；</li>
+          <li>领取<strong>学生免费打样券</strong>，0 元提交；</li>
+          <li>工厂 1–2 天生产 → 快递 3–5 天 → 自己焊元件 → 拨开关，头像亮了。</li>
+        </ol>
+        <div class="note">
+          <strong>和"自己另做一块板"的区别：</strong>课堂任务走的是上面这条免费打板流程（默认绿油白字）；
+          下面附录那块地铁徽章是我自己课后做的创意作品，参数和红线都不一样，两者不要混。
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>七、我的执行进度</h2>
+        <div class="placeholder">
+          待补：<strong>三张截图（姓名_原理图.png / 姓名_PCB.png / 姓名_3D.png）</strong>。
+          这一节按老师的操作单整理好了，但我电脑上还没有找到头像徽章的工程和三张截图——
+          拍完/截完丢进 <code>html/images/</code>，我把它们插在这里。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>要交的东西</th><th>状态</th><th>备注</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>原理图截图</td><td><span class="todo">待补</span></td><td>要有电池座、开关、2 颗 LED、2 颗 100Ω</td></tr>
+              <tr><td>PCB 截图</td><td><span class="todo">待补</span></td><td>45 × 45 板框 + 飞线清零 + DRC 无红错</td></tr>
+              <tr><td>3D 预览截图</td><td><span class="todo">待补</span></td><td>斜 45° 视角，能看出头像轮廓</td></tr>
+              <tr><td>上传到课堂提交表</td><td><span class="todo">待确认</span></td><td>飞书「PCB电子徽章课堂提交」，一人一行</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>附录：我另外做的一块板——城市地铁徽章</h2>
+        <p>
+          这是我自己课后延伸做的<strong>创意作品</strong>（个人任务，不是课堂要交的头像徽章）：
+          84 × 49.85 mm 双面，正面金色地铁路线图（铜箔 + 阻焊开窗重合）、背面 4 个元件。
+          它<strong>不满足课堂的两条红线</strong>（尺寸不是 45 × 45、只有 1 颗 LED 串 1kΩ），所以不能顶替上面的作业。
+        </p>
         <figure>
-          <img src="images/pcb-concept.png" alt="城市地铁徽章的概念效果图：黑色板面、金色地铁路线、花心位置有发光点">
-          <figcaption>
-            概念设计图：哑黑板 + 金色线路 + 图例 A/B/C + 年份「2026」，中间那个亮点就是 LED 的位置
-          </figcaption>
+          <img src="images/pcb-concept.png" alt="城市地铁徽章的概念效果图">
+          <figcaption>概念设计图：哑黑板 + 金色线路 + 图例 A/B/C + 年份 2026</figcaption>
         </figure>
         <figure>
           <img src="images/pcb-3d.jpg" alt="嘉立创EDA 3D 预览：黑色板子上的金色地铁路线">
-          <figcaption>
-            嘉立创EDA 的 3D 预览：<strong>板子颜色黑色、焊盘喷镀金色</strong>，
-            按这个参数打样出来就是长这样（本次没有下单）
-          </figcaption>
+          <figcaption>嘉立创EDA 3D 预览：板子黑色、焊盘喷镀金色（按此参数打样就是长这样，本次没有下单）</figcaption>
         </figure>
-        <div class="note">
-          <strong>设计文件下载：</strong>
-          Gerber 打包 <a href="files/ditie_gerber.zip">ditie_gerber.zip</a>（以后要打样可直接上传嘉立创）·
-          元件清单 <a href="files/ditie_bom.csv">ditie_bom.csv</a>（含立创料号）
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>二、板子规格</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>项目</th><th>参数</th><th>为什么这么选</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>尺寸</td><td><strong>84 × 49.85 mm</strong>，四角圆角</td><td>标准名片大小，能当徽章拿在手上</td></tr>
-              <tr><td>层数</td><td>双面（2 层）</td><td>最便宜的一档，够用</td></tr>
-              <tr><td>板厚</td><td>1.6 mm</td><td>常规值，太薄会软</td></tr>
-              <tr><td>铜厚</td><td>1 oz</td><td>常规值</td></tr>
-              <tr><td>阻焊颜色</td><td><strong>哑黑</strong></td><td>哑光比亮光高级，金色线条对比最强</td></tr>
-              <tr><td>表面处理</td><td><strong>沉金</strong></td><td>金色就从这里来，喷锡是银白色</td></tr>
-              <tr><td>正面</td><td>地铁路线图（铜箔 + 阻焊开窗）</td><td>纯图案，不放任何元件</td></tr>
-              <tr><td>背面</td><td>4 个元件 + 全部走线</td><td>避免压到正面装饰铜箔造成短路</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>三、这块板最关键的一个原理：金色从哪来</h2>
-        <p>
-          一块板只有三种颜色可以用：<strong>板色</strong>（阻焊漆的颜色）、<strong>金属色</strong>（露出来的铜）、
-          <strong>丝印白</strong>。想让线路是金色的，必须做两件事，少一件整块板就是纯黑。
-        </p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>层</th><th>放什么</th><th>结果</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>顶层铜箔</td><td>地铁路线图（第一份）</td><td>真实的铜，但被黑色阻焊漆盖住 → 看起来是黑的</td></tr>
-              <tr><td><strong>顶层阻焊层</strong></td><td><strong>一模一样</strong>的图案（第二份）</td><td>相当于在漆上按图案挖洞 → 露出铜 → 沉金后是金色</td></tr>
-              <tr><td>顶层丝印层</td><td>「城市地铁 CITY METRO」、图例 A/B/C、「2026」</td><td>白色文字</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="note">
-          <strong>这是整件事唯一的致命漏步：</strong>只铺铜不开窗 → 板子出来全黑，一条金线都没有。
-          两份图案还必须<strong>完全重合</strong>：坐标 X=2.49、Y=−3.1，尺寸 77.623 × 45.161 mm。
-        </div>
-        <p>
-          另外两个限制也踩过：标准版的 DXF 导入<strong>只能选 6 个层，里面没有阻焊层</strong>，
-          所以图案不能走 DXF，只能走「导入图片」；DXF 里如果有圆，导入到边框层会变成<strong>过孔</strong>，
-          所以板框只用直线和圆弧。
-        </p>
-      </section>
-
-      <section class="card">
-        <h2>四、从图案到 Gerber：实际走的八步</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>#</th><th>做什么</th><th>怎么算做对了</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>1</td><td>把设计图做成图片（宽 84、高 49.85 的画布，黑底金线）</td><td>PNG 和 SVG 各存一份</td></tr>
-              <tr><td>2</td><td>建板框：新建 PCB 时直接填 84 × 49.85，单位 mm</td><td>属性面板里尺寸对得上，四角有圆角</td></tr>
-              <tr><td>3</td><td>导入图片到<strong>顶层</strong></td><td>图案四边留在板内，留白均匀</td></tr>
-              <tr><td>4</td><td>同一张图<strong>再放一份</strong>，层改成「顶层阻焊<b>层</b>」，坐标填一样</td><td>两份图案严丝合缝重叠</td></tr>
-              <tr><td>5</td><td>画原理图：4 个元件（电池座、开关、LED、电阻）</td><td>元件数 4、网络数正确，没有飞线遗留</td></tr>
-              <tr><td>6</td><td>在原理图里执行「<strong>设计 → 更新PCB</strong>」</td><td>PCB 里出现带网络的飞线（不是手工摆的元件）</td></tr>
-              <tr><td>7</td><td>元件全部放<strong>底层</strong>，只对<strong>底层</strong>自动布线</td><td>连接 100%，过孔 0</td></tr>
-              <tr><td>8</td><td>DRC 检查 → 出 Gerber + BOM</td><td>Gerber 能上传下单，BOM 有料号</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>
-          第 6 步有个坑：<strong>如果 PCB 是手工新建的，执行「更新PCB」会什么都不发生</strong>，
-          因为它和原理图没有关联。正确做法是让 PCB 由原理图生成——已经手工建了 PCB 的，先删掉再更新。
-        </p>
-      </section>
-
-      <section class="card">
-        <h2>五、电路和物料</h2>
-        <p>电路只有一条回路，第一次课焊 LED 那个思路直接搬过来：</p>
-        <pre><code>CR2032 (3V) → SS12D00 开关 → LED 阳极 → LED 阴极 → 1kΩ → 回电池负极</code></pre>
-        <p>
-          1 kΩ 限流，电流约 <strong>1.5 mA</strong>，一颗纽扣电池能亮几十个小时。
-          开关拨一边通电、拨另一边断电，不用单片机，也不用写代码。
-        </p>
-        <div class="table-wrap">
-          <table>
-            <caption>BOM（元件清单），已导出到 <a href="files/ditie_bom.csv">ditie_bom.csv</a></caption>
-            <thead>
-              <tr><th>位号</th><th>元件</th><th>封装</th><th>立创料号</th><th>单价</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>B1</td><td>CR2032 电池座</td><td>BAT-TH_BS-2-1</td><td><code>C70376</code></td><td>¥0.39</td></tr>
-              <tr><td>LED1</td><td>5 mm 红色直插 LED</td><td>LED-TH_BD5.0_RED</td><td><code>C87271</code></td><td>¥0.24</td></tr>
-              <tr><td>R1</td><td>1 kΩ 电阻</td><td>R0603</td><td>任意 0603 1 kΩ</td><td>¥0.01</td></tr>
-              <tr><td>U1</td><td>SS12D00 拨动开关</td><td>SW-TH_SS12D00G4</td><td><code>C50377148</code></td><td>¥0.10</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p><strong>一套元件约 ¥0.75</strong>（不含电池）。便宜到可以忽略，贵的是板子和沉金。</p>
-      </section>
-
-      <section class="card">
-        <h2>六、布局：为什么元件全在背面</h2>
         <figure>
-          <img src="images/pcb-layout.jpg" alt="嘉立创EDA 的 PCB 2D 布局截图，红色为底层走线，可见电池座、开关、LED 与电阻">
-          <figcaption>
-            2D 布局：红色是底层走线，四个元件（电池座、拨动开关、LED、0603 电阻）都在背面，
-            正面一条走线都没有
-          </figcaption>
+          <img src="images/pcb-layout.jpg" alt="嘉立创EDA 的 PCB 2D 布局截图">
+          <figcaption>2D 布局：红色是底层走线；四个元件都在背面，正面只有图案</figcaption>
         </figure>
-        <h3>三个设计决定，每个都是为了不出事</h3>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>决定</th><th>不这么做会怎样</th></tr>
+              <tr><th>项目</th><th>参数</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td>元件<strong>全部放底层</strong></td>
-                <td>装饰铜箔是真实的铜，和元件焊盘同层重叠 = <strong>短路</strong>，板子一上电就废</td>
-              </tr>
-              <tr>
-                <td>自动布线<strong>只勾底层</strong></td>
-                <td>勾了顶层，走线会穿过正面的装饰铜箔，同样短路，而且图案被划得乱七八糟</td>
-              </tr>
-              <tr>
-                <td>LED 放背面</td>
-                <td>正面要留给图案。代价是<strong>看不到灯珠</strong>，光从背面透出来（这个坑见下一节）</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>七、真踩到的坑</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>现象</th><th>原因</th><th>怎么处理的</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>找不到阻焊层</td>
-                <td>名字是「顶层阻焊<strong>层</strong>」，而且要切到「全部层」标签，列表要往下滚才看得到</td>
-                <td>确认层名带「层」字再放图</td>
-              </tr>
-              <tr>
-                <td>导入图片后画面上多出好几份</td>
-                <td>放置模式没有退出，每点一次画布就复制一份</td>
-                <td>放完立刻按 Esc</td>
-              </tr>
-              <tr>
-                <td>图案比板子大 / 小</td>
-                <td>图片尺寸是按<strong>图案内容的包围盒</strong>算的，不是按画布算</td>
-                <td>把 PNG 裁到内容边界，或按内容实际尺寸填宽度</td>
-              </tr>
-              <tr>
-                <td>更新PCB 没反应</td>
-                <td>PCB 是手工新建的，和原理图没有关联</td>
-                <td>让 PCB 由原理图生成</td>
-              </tr>
-              <tr>
-                <td>DRC 报 2 处间距 0.152 mm</td>
-                <td>设计规则要求 0.2 mm</td>
-                <td><strong>不影响生产</strong>：嘉立创最小间距 0.1 mm，0.152 在能力范围内；焊接时这两处别堆锡</td>
-              </tr>
+              <tr><td>尺寸</td><td>84 × 49.85 mm，双面</td></tr>
+              <tr><td>板厚 / 铜厚</td><td>1.6 mm / 1 oz</td></tr>
+              <tr><td>阻焊 / 表面</td><td>哑黑 / 沉金</td></tr>
+              <tr><td>元件</td><td>CR2032 电池座、SS12D00 开关、5 mm 红色 LED、1kΩ 电阻</td></tr>
+              <tr><td>状态</td><td>已完成原理图、布局布线、DRC、Gerber 和 BOM；<strong>没有下单打样</strong></td></tr>
             </tbody>
           </table>
         </div>
         <div class="note">
-          <strong>DRC 那条要记住判据：</strong>设计规则（0.2 mm）是"软件建议值"，
-          而板厂的<strong>工艺能力（0.1 mm）</strong>才是"能不能做出来"的底线。
-          只要不越过板厂底线，这条报错可以带着说明一起交——真要打样的话。
+          <strong>设计文件：</strong>
+          <a href="files/ditie_gerber.zip">ditie_gerber.zip</a>（Gerber，以后想打样可直接上传）·
+          <a href="files/ditie_bom.csv">ditie_bom.csv</a>（元件清单，含立创料号）
         </div>
+        <p>
+          这块板学到的一个关键点：<strong>金色不是画上去的，是"铜箔 + 阻焊开窗"两份图案完全重合露出来的</strong>——
+          只铺铜不开窗，板子出来就是纯黑。这和课堂作业里"每颗 LED 各串一颗电阻"一样，
+          都是"漏一步就白做"的那种规则。
+        </p>
       </section>
 
       <section class="card">
-        <h2>八、做到 Gerber 为止：没有打样</h2>
-        <p>
-          <strong>这次不下单打样</strong>，成果就到设计文件为止：原理图、PCB 布局布线、DRC 检查、
-          Gerber 和 BOM 全部完成并放进仓库。<strong>没有板子实物，也没有焊接照片</strong>——如实记录，不补拍、不假装。
-        </p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>阶段</th><th>状态</th><th>证据</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>图案（铜箔 + 阻焊开窗两份重合）</td><td>✅ 完成</td><td>3D 预览里是金色线条</td></tr>
-              <tr><td>原理图（4 个元件）</td><td>✅ 完成</td><td>更新PCB 后带网络和飞线</td></tr>
-              <tr><td>布局与布线</td><td>✅ 完成</td><td>2D 布局图、只布底层、连接 100%</td></tr>
-              <tr><td>DRC</td><td>✅ 有 2 处 0.152 mm 间距</td><td>在板厂 0.1 mm 能力内，不影响生产</td></tr>
-              <tr><td>Gerber / BOM 导出</td><td>✅ 完成</td><td><code>html/files/</code> 里可下载</td></tr>
-              <tr><td>下单打样</td><td><strong>❌ 没做（本次不做）</strong></td><td>个人任务，决定止步于设计交付</td></tr>
-              <tr><td>焊接与实物照片</td><td><strong>❌ 没有</strong></td><td>没有板子，自然没有照片</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="note">
-          <strong>为什么不打样：</strong>这是个人任务，我的决定是把设计做到"能直接下单"的程度就收——
-          Gerber 已经是可以交给板厂的完整文件，不需要先花钱验证一次才算完成。
-          <strong>以后想打样时，下面的参数和顺序照抄就行</strong>，不用重新设计。
-        </div>
-        <h3>以后要打样：下单参数与价格</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>项目</th><th>选择</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>层数 / 尺寸 / 数量</td><td>2 层 · 84 × 49.85 mm · 5 片</td></tr>
-              <tr><td>板厚 / 铜厚</td><td>1.6 mm · 1 oz</td></tr>
-              <tr><td>阻焊</td><td>哑黑</td></tr>
-              <tr><td>表面处理</td><td>沉金</td></tr>
-              <tr><td>参考价</td><td><strong>哑黑 + 沉金 ≈ ¥123</strong>；换喷锡 ≈ ¥20（但就没有金色了）</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>
-          <strong>为什么沉金贵一百块：</strong>它买的是"金色金属质感"。喷锡是银白色，图案会变成一块灰白。
-          想做出设计图那个效果就得沉金；只求能做出来，喷锡也能用。
-        </p>
-        <h3>以后要焊接：顺序（元件在背面，正面朝下放）</h3>
+        <h2>这块板教我的三件事</h2>
         <ol>
-          <li><strong>R1</strong>（0603 电阻，最小，先焊省的被挡）</li>
-          <li><strong>U1</strong>（SS12D00 拨动开关）</li>
-          <li><strong>LED1</strong>（长脚是正极，别装反）</li>
-          <li><strong>B1</strong>（电池座，最高，最后焊不挡手；<strong>1 脚是正极</strong>）</li>
-        </ol>
-      </section>
-
-      <section class="card">
-        <h2>九、AI 在这次 PCB 里做了什么</h2>
-        <p>
-          <strong>这块板是我自己的任务，一个人做的</strong>（不是小队任务）。
-          不是纯手工画的，得说清楚。老师说"无 AI 使用限制"，所以我照实写：
-        </p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>我做的</th><th>AI 做的</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>定"做一块城市地铁徽章"，定尺寸和想要的效果</td>
-                <td>把设计图做成板框和图案文件，给出标准版能不能做、怎么做</td>
-              </tr>
-              <tr>
-                <td>对着屏幕逐步核对：图案有没有重合、元件有没有压到铜箔、走线有没有穿到正面</td>
-                <td>给出双份图案重合、只布底层、元件放背面这些关键规则，以及每一步的坐标参数</td>
-              </tr>
-              <tr>
-                <td>拍板下单参数（哑黑 + 沉金还是喷锡）</td>
-                <td>算出两种表面处理的价格差，导出 Gerber 和 BOM</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="note">
-          <strong>一句话：</strong>AI 决定"怎么做才不会废板"，我决定"做成什么样、值不值得花这个钱"。
-          <strong>Gerber 是这块板子唯一能证明自己没错的东西</strong>，所以它和 BOM 都放进仓库里了。
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>十、这块板教我的三件事</h2>
-        <ol>
-          <li>
-            <strong>PCB 不是"画得好看"就行，是"能不能做出来"。</strong>
-            设计规则 0.2 mm 是建议，板厂能力 0.1 mm 才是底线，两者之间是可以下单的。
-          </li>
-          <li>
-            <strong>特殊效果都有代价。</strong>想要金色，就得沉金，多花一百；想要正面纯图案，
-            元件就得全躲到背面，代价是看不到灯珠。
-          </li>
-          <li>
-            <strong>层与层的关系比图形重要。</strong>铜箔 + 阻焊开窗重合才有金色，
-            少一层整块板就废——这跟焊板子接反正负极一样，是"一票否决"级的错误。
-          </li>
+          <li><strong>先守住红线，再谈好看。</strong>45 × 45 和每颗 LED 各一颗 100Ω，是这道题的及格线，画得再漂亮越过红线也是白做。</li>
+          <li><strong>飞线清零是硬指标。</strong>"看起来连上了"不算，飞线数量必须为 0。</li>
+          <li><strong>DRC 0 也要人工核对。</strong>软件只检查规则；板框对不对、LED 极性、两颗电阻有没有各串一颗，得自己看。</li>
         </ol>
       </section>
 
